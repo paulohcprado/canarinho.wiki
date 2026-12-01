@@ -8,7 +8,7 @@
 
 > **“Nenhuma aplicação de alto desempenho deveria estar acima da segurança. Essa é nossa cultura e nossa vanguarda.”**
 
-O **Canarinho** (`com.pcestari.flowlocal`) é um aplicativo Android de ditado por voz **100% offline, gratuito e de código aberto**, construído desde a concepção sob a cultura **Privacy by Design**. Transcreve falas curtas ou longas diretamente no processador do celular — sem enviar áudio para a nuvem, sem `AccessibilityService` e compatível com bancos, aplicativos financeiros, carteiras de criptomoedas, sistemas de segurança, ferramentas corporativas de trabalho (e-mail e colaboração) e qualquer aplicativo pessoal.
+O **Canarinho** (`org.canarinho.voice`) é um aplicativo Android de ditado por voz **100% offline, gratuito e de código aberto**, construído desde a concepção sob a cultura **Privacy by Design**. Transcreve falas curtas ou longas diretamente no processador do celular — sem enviar áudio para a nuvem, sem `AccessibilityService` e compatível com bancos, aplicativos financeiros, carteiras de criptomoedas, sistemas de segurança, ferramentas corporativas de trabalho (e-mail e colaboração) e qualquer aplicativo pessoal.
 
 ### 🔒 Privacy by Design como Cultura
 Baseado nos **7 princípios de Privacy by Design** (Ann Cavoukian — base da LGPD e do GDPR), segurança e alto desempenho caminham juntos em **soma positiva**.
@@ -30,7 +30,7 @@ Nascido da inconformidade de ter que pagar mensalidades por apps que rastreiam v
 
 > **“No high-performance application should ever come above security. That is our culture and our vanguard.”**
 
-**Canarinho** (`com.pcestari.flowlocal`) is a **100% offline, free, and open-source** Android voice-to-text application built from inception around **Privacy by Design**. It transcribes short or long speech directly on your phone — with zero cloud audio uploads, zero `AccessibilityService`, and full compatibility with banking apps, financial & crypto wallets, security-sensitive tools, corporate work/email/collaboration suites, and any personal app.
+**Canarinho** (`org.canarinho.voice`) is a **100% offline, free, and open-source** Android voice-to-text application built from inception around **Privacy by Design**. It transcribes short or long speech directly on your phone — with zero cloud audio uploads, zero `AccessibilityService`, and full compatibility with banking apps, financial & crypto wallets, security-sensitive tools, corporate work/email/collaboration suites, and any personal app.
 
 ### 🔒 Privacy by Design as Our Culture
 Rooted in **Ann Cavoukian's 7 foundational principles** (the foundation of LGPD and GDPR), delivering performance and security together as a **positive-sum** architecture.
