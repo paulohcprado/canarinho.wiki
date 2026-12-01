@@ -1,47 +1,47 @@
-# 🐤 Bem-vindo à Wiki do Canarinho
+# 🐤 Canarinho Wiki — Início / Home
+
+[🇧🇷 Português](#-português) | [🇺🇸 English](#-english)
+
+---
+
+## 🇧🇷 Português
 
 > **“Nenhuma aplicação de alto desempenho deveria estar acima da segurança. Essa é nossa cultura e nossa vanguarda.”**
 
-O **Canarinho** (`com.pcestari.flowlocal`) é um aplicativo Android de ditado por voz **100% offline, gratuito e de código aberto**, construído sob a cultura **Privacy by Design**. Ele transcreve falas curtas ou longas diretamente no processador do celular — sem enviar áudio para a nuvem, sem `AccessibilityService` e sem bloquear aplicativos bancários (como o Nubank).
+O **Canarinho** (`com.pcestari.flowlocal`) é um aplicativo Android de ditado por voz **100% offline, gratuito e de código aberto**, construído desde a concepção sob a cultura **Privacy by Design**. Transcreve falas curtas ou longas diretamente no processador do celular — sem enviar áudio para a nuvem, sem `AccessibilityService` e compatível com bancos, aplicativos financeiros, carteiras de criptomoedas, sistemas de segurança, ferramentas corporativas de trabalho (e-mail e colaboração) e qualquer aplicativo pessoal.
+
+### 🔒 Privacy by Design como Cultura
+Baseado nos **7 princípios de Privacy by Design** (Ann Cavoukian — base da LGPD e do GDPR), segurança e alto desempenho caminham juntos em **soma positiva**.
+➡️ Leia mais: **[Privacy by Design](Privacy-by-Design)**
+
+### 💚 Gratuito e Código Aberto para Sempre
+Nascido da inconformidade de ter que pagar mensalidades por apps que rastreiam você, escutam sua voz, enriquecem bases de dados comerciais e encerram seu acesso quando a assinatura expira — usando a **Inteligência Artificial a favor das pessoas**, localmente no seu hardware, sob a **Licença MIT**.
+➡️ Leia mais: **[Sobre, História e Software Aberto](Sobre-Historia-e-Software-Aberto)**
+
+### 📚 Páginas da Wiki
+- **[🔒 Privacy by Design](Privacy-by-Design)** — Os 7 princípios fundamentais aplicados no Canarinho (PT/EN).
+- **[💚 Sobre, História e Software Aberto](Sobre-Historia-e-Software-Aberto)** — A história do projeto, postura equilibrada sobre IA e como contribuir (PT/EN).
+- **[🧠 Arquitetura e Modelos de IA](Arquitetura-e-Modelos)** — Whisper INT8, chunking de falas longas, espectro Goertzel 60 FPS e Qwen 2.5 (PT/EN).
+- **[📲 Guia de Instalação e Uso](Guia-de-Instalacao-e-Uso)** — Instalação do APK, permissões mínimas e compilação (PT/EN).
 
 ---
 
-## 🔒 Privacy by Design como Cultura
+## 🇺🇸 English
 
-Desde a primeira linha de código, o Canarinho incorpora os **7 princípios de Privacy by Design** (criados por **Ann Cavoukian** nos anos 1990 e base da **LGPD** e do **GDPR**). Segurança e desempenho caminham juntos em **soma positiva** — nunca às custas da privacidade do usuário.
+> **“No high-performance application should ever come above security. That is our culture and our vanguard.”**
 
-➡️ Leia o guia completo: **[Privacy by Design no Canarinho](Privacy-by-Design)**
+**Canarinho** (`com.pcestari.flowlocal`) is a **100% offline, free, and open-source** Android voice-to-text application built from inception around **Privacy by Design**. It transcribes short or long speech directly on your phone — with zero cloud audio uploads, zero `AccessibilityService`, and full compatibility with banking apps, financial & crypto wallets, security-sensitive tools, corporate work/email/collaboration suites, and any personal app.
 
----
+### 🔒 Privacy by Design as Our Culture
+Rooted in **Ann Cavoukian's 7 foundational principles** (the foundation of LGPD and GDPR), delivering performance and security together as a **positive-sum** architecture.
+➡️ Read more: **[Privacy by Design](Privacy-by-Design)**
 
-## 💚 Gratuito e Código Aberto para Sempre
+### 💚 Free & Open Source Forever
+Born from refusing to pay recurring monthly subscriptions for tools that track your activity, listen to your voice, enrich external commercial datasets, and revoke access if you stop renewing — embracing **open AI running locally in service of people** under the **MIT License**.
+➡️ Read more: **[About, Story & Open Source](Sobre-Historia-e-Software-Aberto)**
 
-Inspirado pela filosofia do **software livre**, do **Linux** e da transparência auditável (**Licença MIT**), o Canarinho sempre será gratuito e aberto.
-
-➡️ Conheça nossa motivação e como participar: **[Sobre, História e Software Aberto](Sobre-Historia-e-Software-Aberto)**
-
----
-
-## 🚀 Principais Recursos (`v0.11-alpha`)
-
-| Recurso | Descrição |
-|---|---|
-| **Interface em 4 Abas** | **Início**, **Modelos**, **Dúvidas/Suporte** (direto para GitHub Issues) e **Sobre/Manifesto**. |
-| **Botão Flutuante Sob Demanda** | Liga/desliga no app, pelo bloco **Pílula Canarinho** nas Configurações Rápidas ou segurando a pílula por ~1 s. |
-| **Início Automático após Reinício** | Reativa a pílula automaticamente com **atraso de 1 minuto (60 s)** após o aparelho reiniciar. |
-| **Fluxo Copiar + Enviar** | Copia a transcrição para a área de transferência, salva no card **Última Transcrição** e mostra um chip flutuante com **Copiar** e **Enviar**. |
-| **Falas Longas Sem Corte** | Divide automaticamente áudios acima de 26 s em pausas naturais de silêncio (superando o limite de 30 s do Whisper). |
-| **Espectro Real a 60 FPS** | Analisador Goertzel de 7 bandas da voz humana (160 Hz – 3600 Hz) com *noise gate* adaptativo. |
-| **Progresso em Porcentagem (`0%` → `100%`)** | Anel circular dourado exibindo em tempo real o avanço do processamento. |
-| **Corretor Contextual Offline (IA Local)** | Qwen 2.5 (0.5B / 1.5B) determinístico com **trava matemática de fidelidade** e dicionário de termos pessoais. |
-| **Modo Híbrido (`Small` + `Turbo`)** | Alterna automaticamente entre **Small** (comandos ≤ 3,5 s) e **Turbo** (frases longas/complexas). |
-| **Teclado de Voz Opcional (IME)** | Inserção direta via `commitText()`, seletor rápido de idioma (`PT`, `EN`, `ES`, `AUTO`) e retorno automático ao teclado anterior. |
-
----
-
-## 📚 Páginas da Wiki
-
-- **[🔒 Privacy by Design](Privacy-by-Design)** — Os 7 princípios fundamentais (Ann Cavoukian / LGPD / GDPR) aplicados no Canarinho.
-- **[💚 Sobre, História e Software Aberto](Sobre-Historia-e-Software-Aberto)** — A história do projeto, por que sempre será gratuito e aberto (cultura Linux / MIT) e como contribuir.
-- **[🧠 Arquitetura e Modelos de IA](Arquitetura-e-Modelos)** — Detalhes técnicos do Sherpa-ONNX, Whisper INT8, chunking, Goertzel 60 FPS e Qwen 2.5.
-- **[📲 Guia de Instalação e Uso](Guia-de-Instalacao-e-Uso)** — Passo a passo de instalação do APK, permissões e compilação.
+### 📚 Wiki Pages
+- **[🔒 Privacy by Design](Privacy-by-Design)** — The 7 foundational principles implemented in Canarinho (PT/EN).
+- **[💚 About, Story & Open Source](Sobre-Historia-e-Software-Aberto)** — Our origin story, balanced view of AI, and how to contribute (PT/EN).
+- **[🧠 Architecture & AI Models](Arquitetura-e-Modelos)** — Whisper INT8, unlimited chunking, 60 FPS Goertzel spectrum, and Qwen 2.5 (PT/EN).
+- **[📲 Installation & Usage Guide](Guia-de-Instalacao-e-Uso)** — APK setup, minimal permissions, and building from source (PT/EN).
