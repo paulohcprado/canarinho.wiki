@@ -11,7 +11,7 @@
 - Espaço livre: ~250 MB (Whisper Small), ~850 MB (Whisper Turbo) e opcionalmente ~550 MB a 1,6 GB para o Corretor Contextual Qwen 2.5.
 
 ### Passo a passo de instalação
-1. Baixe **`Canarinho-v0.11-alpha-arm64.apk`** em **[Releases](https://github.com/paulohcprado/canarinho/releases)** (verifique opcionalmente o **SHA-256** publicado na página da Release) e instale no aparelho.
+1. Baixe **`Canarinho-v0.12-alpha-arm64.apk`** em **[Releases](https://github.com/paulohcprado/canarinho/releases)** (verifique opcionalmente o **SHA-256** publicado na página da Release) e instale no aparelho.
 2. **Escolha seu idioma no 1º uso:** ao abrir o app pela primeira vez, selecione **🇧🇷 Português (Brasil)**, **🇺🇸 English** ou **🇪🇸 Español**. Você pode trocar de idioma a qualquer momento pelo botão **`🌐 PT / EN / ES`** no topo da tela inicial ou na aba **Modelos**.
 3. Vá até a aba **Modelos** e conceda apenas:
    - **Microfone** (`RECORD_AUDIO`)
@@ -44,7 +44,7 @@ gradle :app:assembleDebug :app:lintDebug :app:assembleRelease
 - Free storage: ~250 MB (Whisper Small), ~850 MB (Whisper Turbo), and optionally ~550 MB–1.6 GB for the Qwen 2.5 contextual refiner.
 
 ### Installation Steps
-1. Download **`Canarinho-v0.11-alpha-arm64.apk`** from **[Releases](https://github.com/paulohcprado/canarinho/releases)** (you can verify the **SHA-256** checksum published in the release notes) and install it.
+1. Download **`Canarinho-v0.12-alpha-arm64.apk`** from **[Releases](https://github.com/paulohcprado/canarinho/releases)** (you can verify the **SHA-256** checksum published in the release notes) and install it.
 2. **Choose your language on first launch:** pick **🇧🇷 Português (Brasil)**, **🇺🇸 English**, or **🇪🇸 Español**. You can switch languages anytime via the **`🌐 PT / EN / ES`** button at the top of the Home screen or in the **Models** tab.
 3. Go to the **Models** tab and grant only:
    - **Microphone** (`RECORD_AUDIO`)

@@ -1,4 +1,4 @@
-# 🧠 Arquitetura e Modelos de IA / Architecture & AI Models
+# 🧠 Arquitetura, Modelos de IA & ML Adaptativo / Architecture, AI Models & Adaptive ML
 
 [🇧🇷 Português](#-português) | [🇺🇸 English](#-english)
 
@@ -6,60 +6,47 @@
 
 ## 🇧🇷 Português
 
-### 1. Captura de Áudio e Espectro Real (`PcmAudioRecorder` + `EqualizerView`)
-- PCM 16-bit mono a `16 kHz` (`AudioSource.VOICE_RECOGNITION`) em blocos primitivos `ShortArray` de 320 amostras (20 ms) — baixo uso de RAM mesmo em gravações longas (5–10+ min).
-- Janela de Hann pré-calculada + banco de **7 filtros de Goertzel** na faixa da voz humana (`160`, `290`, `500`, `850`, `1400`, `2300` e `3600 Hz`) com *noise gate* adaptativo e seguidor de pico: calmo no silêncio, reativo 1:1 à voz.
+### 1. Pipeline de Voz 100% Local (`org.canarinho.voice`)
+1. **Captura em RAM (`PcmAudioRecorder`):** grava áudio PCM 16 kHz em blocos primitivos (`ShortArray`) sem nunca escrever arquivos de áudio em disco; analisa 7 bandas da voz humana via **Goertzel + janela de Hann** a 60 FPS para o espectro visual.
+2. **Pré-processamento & Compressão de Silêncio (`WhisperEngine`):** remove silêncios nas pontas, normaliza ganho suave e **comprime pausas mortas (`> 1,0 s`) para `0,35 s`**, acelerando a decodificação sem cortar sílabas.
+3. **Chunking Inteligente de Falas Longas:** gravações acima de 26 segundos são divididas automaticamente nas pausas naturais (entre 16 s e 26 s) com deduplicação na junção, superando o teto de 30 s do Whisper para ditados de 1 min, 5 min+.
+4. **Decodificação Whisper INT8 (`Sherpa-ONNX`):**
+   - **Whisper Turbo INT8 (~800 MB):** máxima precisão e pontuação.
+   - **Whisper Small INT8 (~240 MB):** mais leve e rápido para comandos curtos ou dispositivos com menos RAM.
+   - **Modo Híbrido (`Auto`):** usa Small para comandos curtos (`≤ 3,5 s`) e Turbo para frases longas/complexas.
+5. **⚡ Aceleração por Aprendizado Adaptativo Local (`v0.12-alpha` • `org.canarinho.voice.ml`):**
+   - **Fast-Path de Correções Aprendidas (`< 2 ms`):** consulta o banco SQLite privado (`canarinho_adaptive_ml.db`) para aplicar correções exatas, substituições fonéticas frequentes e classificar falas limpas com vocabulário conhecido — evitando acionar o LLM local Qwen 2.5 quando seguro (**economia típica de 1,5 s a 5 s**).
+   - **Multi-Armed Bandit (UCB1) para Threads CPU:** testa e fixa automaticamente o número de threads CPU mais rápido na topologia ARM *big.LITTLE* do seu aparelho com base no RTF real observado.
+   - **Controle de Tamanho + Priorização LFU com Decaimento Temporal:** prioridade dada por $P = \text{hits} \cdot (0{,}25 + 0{,}75\,e^{-\lambda \Delta t}) + 0{,}5\cdot\text{conf}$; quando o banco se aproxima do limite escolhido pelo usuário (**2 MB a 50 MB**), poda automaticamente entradas raras/antigas e executa `VACUUM`, mantendo sempre o que você mais usa.
+   - **Exportação e Importação Criptografada (`.canarinhodb`):** **AES-256-GCM + PBKDF2-HMAC-SHA256 (100.000 iterações)** via SAF (**zero permissão de armazenamento**).
+6. **Corretor Contextual Offline (`TextRefinerEngine` + MediaPipe LiteRT):**
+   - **Qwen 2.5 0.5B (~521 MB)** ou **1.5B (~1,5 GB)** em sessão determinística (`topK = 1`, `temperature = 0.05`) com prompts multilíngues (`pt`, `en`, `es`, `auto`) e **trava matemática de fidelidade** (similaridade Levenshtein + preservação de palavras).
 
-### 2. Transcrição Whisper INT8 Sem Limite de 30 s (`WhisperEngine`)
-- Margens generosas de silêncio (`0,3 s` antes / `0,4 s` depois) e normalização suave de vozes baixas.
-- **Divisão inteligente em pausas naturais:** gravações acima de **26 s** buscam a janela de 200 ms mais silenciosa entre `16 s` e `26 s`, evitando cortar palavras e contornando o limite de 30 s do Whisper.
-- `max_tokens_per_second = 24` e `tailPaddings = 1000` evitam truncamento em português.
-- Calibração dinâmica do *Real-Time Factor* (`RTF`) alimenta o anel circular `ProcessingProgressView` (`0%` → `100%`).
-
-### 3. Modelos & Modo Híbrido (`CanarinhoEngineManager`)
-Salvos em `context.getExternalFilesDir("models")` (zero permissão de armazenamento):
-- **Whisper Turbo INT8 (~800 MB):** recomendado para português.
-- **Whisper Small INT8 (~240 MB):** mais leve e rápido para comandos curtos.
-- **Modo Automático / Híbrido:** usa `Small` para comandos curtos (`≤ 3,5 s`) e `Turbo` para falas mais longas ou complexas.
-
-### 4. Corretor Contextual Offline (`TextRefinerEngine` + MediaPipe)
-- Modelos **Qwen 2.5 Instruct INT8** (`0.5B` ~521 MB ou `1.5B` ~1,5 GB) com `LlmInferenceSession` determinístico (`topK = 1`, `temperature = 0.05`).
-- **Trava matemática de fidelidade:** exige proporção de palavras entre `0,72×` e `1,30×`, similaridade Levenshtein `≥ 68%` e preservação `≥ 60%` das palavras originais — impedindo alucinações ou fuga do contexto.
-- Campo **Contexto / Termos Pessoais** para guiar correções fonéticas do seu vocabulário.
-
-### 5. Serviços Android & Segurança
-- **`FloatingPillService`:** `TYPE_APPLICATION_OVERLAY` (`SYSTEM_ALERT_WINDOW`) com `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCH_MODAL`, `SOFT_INPUT_STATE_UNCHANGED`, `fitInsetsTypes = 0` e `foregroundServiceType="microphone"` — sem Acessibilidade e compatível com bancos, carteiras cripto e apps corporativos.
-- **`CanarinhoTileService`:** bloco **Pílula Canarinho** nas Configurações Rápidas.
-- **`BootReceiver`:** agenda via `AlarmManager` o reinício automático da pílula **60 s após o boot**.
-- **`CanarinhoInputMethodService`:** teclado de voz opcional com `commitText()`.
+### 2. Suíte de Testes Unitários e Integrados (23 testes no CI)
+| Suíte | Tipo | O que valida |
+|---|---|---|
+| `AdaptiveCryptoTest` | Unitário (7) | Round-trip AES-256-GCM/PBKDF2, salt/IV únicos, rejeição de senha errada, adulteração GCM e cabeçalho inválido |
+| `AdaptiveScoringTest` | Unitário (4) | Prioridade LFU + decaimento temporal, seleção de threads UCB1 Bandit, regras de fast-path e extração fonética |
+| `TextRefinerEngineTest` | Unitário (4) | Trava matemática de fidelidade, rejeição de alucinações, limpeza leve e prompts PT/EN/ES/AUTO |
+| `WhisperAudioPipelineTest` | Unitário (4) | Chunking > 26 s abaixo do teto de 30 s, compressão de pausas longas e deduplicação na junção |
+| `AdaptiveLearningIntegrationTest` | Integrado (4) | SQLite real via Robolectric: aprendizado até fast-path, poda LFU sob limite de tamanho, toggle liga/desliga e backup/restore criptografado |
 
 ---
 
 ## 🇺🇸 English
 
-### 1. Audio Capture & Real Spectrum (`PcmAudioRecorder` + `EqualizerView`)
-- 16 kHz mono 16-bit PCM stored in primitive 320-sample (20 ms) `ShortArray` chunks for low memory footprint on 5–10+ minute recordings.
-- Precomputed Hann window + **7-band Goertzel filter bank** across human voice frequencies (`160`–`3600 Hz`) with adaptive noise gate and peak follower: stationary in silence, 1:1 reactive to real speech.
+### 1. 100% On-Device Speech Pipeline (`org.canarinho.voice`)
+1. **RAM-Only Audio Capture (`PcmAudioRecorder`):** records 16 kHz PCM into primitive `ShortArray` buffers with zero disk audio files and drives a 60 FPS 7-band Goertzel human-voice spectrum.
+2. **Preprocessing & Long-Pause Compression (`WhisperEngine`):** trims edge silence, applies gentle normalization, and compresses dead mid-utterance pauses (`> 1.0s`) down to `0.35s`.
+3. **Unlimited-Length Smart Chunking:** splits recordings > 26 s at quiet natural pauses with boundary word deduplication.
+4. **Whisper INT8 Decoding (`Sherpa-ONNX`):** Turbo (~800 MB), Small (~240 MB), or Hybrid Auto mode.
+5. **⚡ On-Device Adaptive ML Acceleration (`v0.12-alpha` • `org.canarinho.voice.ml`):**
+   - **Learned Fast-Path (`< 2 ms`):** queries local SQLite (`canarinho_adaptive_ml.db`) for exact corrections, recurring phonetic substitutions, and familiar clean speech — skipping the heavy Qwen 2.5 LLM pass (**1.5s–5s saved**).
+   - **UCB1 Multi-Armed Bandit CPU Thread Optimizer:** discovers the fastest CPU thread count for your phone's ARM *big.LITTLE* topology from measured RTF.
+   - **Bounded Storage + LFU Time-Decay Pruning:** configurable cap (**2 MB – 50 MB**), ON/OFF toggle, automatic lowest-priority pruning + `VACUUM`.
+   - **Password-Encrypted Backup (`.canarinhodb`):** **AES-256-GCM + PBKDF2-HMAC-SHA256 (100,000 iterations)** via SAF (zero storage permissions).
+6. **Optional On-Device Contextual Refiner (`TextRefinerEngine` + MediaPipe LiteRT):** deterministic Qwen 2.5 0.5B/1.5B (`topK = 1`, `temperature = 0.05`) with multilingual prompts (`pt`, `en`, `es`, `auto`) and a mathematical Levenshtein faithfulness guard.
 
-### 2. Unlimited-Length Whisper INT8 Transcription (`WhisperEngine`)
-- Generous leading/trailing padding (`0.3 s` / `0.4 s`) and gentle normalization for quiet voices.
-- **Pause-aware chunking:** recordings longer than **26 s** split at the quietest 200 ms pause between `16 s` and `26 s`, bypassing Whisper's 30 s encoder ceiling with clean boundary deduplication.
-- `max_tokens_per_second = 24` and `tailPaddings = 1000` prevent token-limit truncation.
-- Live RTF calibration drives the circular `ProcessingProgressView` (`0%` → `100%`).
-
-### 3. Models & Hybrid Routing (`CanarinhoEngineManager`)
-Stored in app-scoped `context.getExternalFilesDir("models")` (zero storage permissions):
-- **Whisper Turbo INT8 (~800 MB):** highest accuracy and punctuation.
-- **Whisper Small INT8 (~240 MB):** ultra-fast for short commands.
-- **Auto / Hybrid Mode:** routes quick commands (`≤ 3.5 s`) to `Small` and longer/complex utterances to `Turbo`.
-
-### 4. On-Device Contextual AI Refiner (`TextRefinerEngine` + MediaPipe)
-- Optional **Qwen 2.5 Instruct INT8** (`0.5B` ~521 MB or `1.5B` ~1.5 GB) running in fresh deterministic `LlmInferenceSession` (`topK = 1`, `temperature = 0.05`).
-- **Mathematical faithfulness guard:** enforces word-count ratio (`0.72×`–`1.30×`), Levenshtein similarity `≥ 68%`, and `≥ 60%` original word preservation so the model can never hallucinate or drift off-context.
-- **Personal Vocabulary / Context** field for domain-specific phonetic corrections.
-
-### 5. Android Services & Security
-- **`FloatingPillService`:** `TYPE_APPLICATION_OVERLAY` (`SYSTEM_ALERT_WINDOW`) with `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCH_MODAL`, `SOFT_INPUT_STATE_UNCHANGED`, `fitInsetsTypes = 0`, and `foregroundServiceType="microphone"` — zero Accessibility, safe alongside banking, crypto, enterprise, and personal apps.
-- **`CanarinhoTileService`:** **Pílula Canarinho** Quick Settings tile.
-- **`BootReceiver`:** schedules automatic pill startup **60 s after device boot** via `AlarmManager`.
-- **`CanarinhoInputMethodService`:** optional Voice Keyboard IME using `commitText()`.
+### 2. Automated Unit & Integration Test Suite (23 tests in CI)
+Executed automatically via `gradle :app:testDebugUnitTest` on every push and Pull Request:
+- `AdaptiveCryptoTest` (7 unit tests), `AdaptiveScoringTest` (4 unit tests), `TextRefinerEngineTest` (4 unit tests), `WhisperAudioPipelineTest` (4 unit tests), and `AdaptiveLearningIntegrationTest` (4 Robolectric + real SQLite integration tests).
