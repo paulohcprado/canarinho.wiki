@@ -24,8 +24,8 @@
 ### Uso diário
 - **Gravar e parar:** toque na pílula (o espectro reage à sua voz) e toque novamente para encerrar; acompanhe o anel de `0%` a `100%`.
 - **Copiar ou Enviar:** o texto é copiado automaticamente para a área de transferência, salvo em **Última Transcrição** e exibido em um chip flutuante com **Copiar** e **Enviar**.
-- **Ler a tela em voz alta (100% offline):** segure a pílula (~0,7 s), selecione a área desejada (ou toque em **Tela Inteira**) e use o mini-player flutuante (*Play/Pausar*, velocidade `1.0x–2.0x` e **`+ Próx. tela`** após rolar a página). Também funciona selecionando texto → **Ouvir no Canarinho** ou compartilhando textos e prints longos com rolagem.
-- **Ocultar rapidamente:** arraste a pílula até o alvo circular **`✕`** na base da tela, toque na notificação ou use o bloco nas Configurações Rápidas.
+- **Ler a tela em voz alta (100% offline e opcional):** ative **Leitor de Tela Offline** na aba **Modelos**; depois segure a pílula parada (~0,7 s), selecione a área desejada (ou toque em **Tela Inteira**) e use o mini-player flutuante (*Play/Pausar*, velocidade `1.0x–2.0x`, **`🗣️ Voz`**, **`🔄 Auto: ON`** para ler automaticamente ao rolar a página e **`+ Próx. tela`** direto). Também funciona selecionando texto → **Ouvir no Canarinho** ou compartilhando textos e prints longos com rolagem.
+- **Ocultar rapidamente:** segure ou arraste a pílula até o alvo circular **`✕`** na base da tela, toque na notificação ou use o bloco nas Configurações Rápidas.
 - **Após reiniciar o celular:** com a opção ligada na aba **Início**, a pílula reaparece 1 minuto após o aparelho ligar.
 
 ### Compilando do código-fonte
@@ -58,8 +58,8 @@ gradle :app:assembleDebug :app:lintDebug :app:assembleRelease
 ### Daily Usage
 - **Record & stop:** tap the pill (real voice spectrum animates) and tap again to transcribe (`0%` → `100%` progress ring).
 - **Copy or Send:** automatically copies to clipboard, updates **Last Transcription**, and shows a quick floating chip with **Copy** and **Send**.
-- **Read screen aloud (100% offline):** hold the pill (~0.7s), select the desired region (or tap **Full Screen**), and use the floating mini-player (*Play/Pause*, speed `1.0x–2.0x`, and **`+ Next screen`** after scrolling). Also available via **Read with Canarinho** (`PROCESS_TEXT`) and **Share** (text or native scrolling screenshots).
-- **Quick hide:** drag the pill onto the bottom `✕` target, tap its notification, or toggle via Quick Settings.
+- **Read screen aloud (100% offline & optional):** enable **Offline Screen Reader** in the **Models** tab; then hold the pill still (~0.7s), select the desired region (or tap **Full Screen**), and use the floating mini-player (*Play/Pause*, speed `1.0x–2.0x`, **`🗣️ Voice`**, **`🔄 Auto: ON`** to read automatically as you scroll down, and direct **`+ Next screen`**). Also available via **Read with Canarinho** (`PROCESS_TEXT`) and **Share** (text or native scrolling screenshots).
+- **Quick hide:** hold or drag the pill onto the bottom `✕` target, tap its notification, or toggle via Quick Settings.
 - **After reboot:** when enabled on the Home tab, automatically restores 1 minute after device startup.
 
 ### Building from Source
