@@ -21,7 +21,8 @@ O **Canarinho** adota padrões de mercado de engenharia Android e *DevSecOps* no
 - **Private Vulnerability Reporting:** canal privado habilitado na aba *Security* para relatos confidenciais.
 - **CodeQL SAST (`.github/workflows/codeql.yml`):** varredura estática semanal e em todo push/PR para `java-kotlin` (0 alertas).
 - **Banco Adaptativo Local Criptografável (`v0.12-alpha`):** o SQLite `canarinho_adaptive_ml.db` guarda apenas padrões textuais e métricas numéricas (zero áudio), respeita o limite máximo de MB configurado (com poda LFU + `VACUUM`), pode ser desligado/limpo a qualquer momento e exporta backups `.canarinhodb` com **AES-256-GCM + PBKDF2-HMAC-SHA256 (100.000 iterações)** via SAF.
-- **Android CI, 23 Testes Automatizados & Guardrails de Privacidade (`.github/workflows/android-ci.yml`):** executa `:app:testDebugUnitTest` (23 testes unitários e integrados), compila `:app:assembleDebug`, exige `:app:lintDebug` com **0 erros** e falha automaticamente o build se alguém tentar adicionar permissões invasivas ou enfraquecer `allowBackup="false"` / `cleartextTrafficPermitted="false"`.
+- **Leitor de Tela em RAM (`v0.13-alpha`):** capturas `MediaProjection` sob demanda respeitam `FLAG_SECURE` de bancos/senhas, nunca são salvas em disco e são apagadas da RAM logo após o OCR offline.
+- **Android CI, 28 Testes Automatizados & Guardrails de Privacidade (`.github/workflows/android-ci.yml`):** executa `:app:testDebugUnitTest` (28 testes unitários e integrados), compila `:app:assembleDebug`, exige `:app:lintDebug` com **0 erros** e falha automaticamente o build se alguém tentar adicionar permissões invasivas ou enfraquecer `allowBackup="false"` / `cleartextTrafficPermitted="false"`.
 - **Dependabot Alerts & Updates (`.github/dependabot.yml`):** monitoramento contínuo de CVEs em `gradle` e `github-actions`.
 - **Secret Scanning:** ativo na aba *Security* para impedir vazamento acidental de chaves ou credenciais.
 
@@ -49,7 +50,8 @@ O **Canarinho** adota padrões de mercado de engenharia Android e *DevSecOps* no
 - **Private Vulnerability Reporting:** enabled under GitHub's *Security* tab.
 - **CodeQL SAST (`.github/workflows/codeql.yml`):** weekly & per-push/PR `java-kotlin` static analysis (0 alerts).
 - **Encrypted Local Adaptive DB (`v0.12-alpha`):** `canarinho_adaptive_ml.db` stores only compact text patterns and numeric metrics (zero audio), enforces the user's configured MB cap via LFU+time-decay pruning + `VACUUM`, can be toggled off/wiped anytime, and exports `.canarinhodb` files with **AES-256-GCM + PBKDF2-HMAC-SHA256 (100,000 iterations)** via SAF.
-- **Android CI, 23 Automated Tests & Privacy Guardrails (`.github/workflows/android-ci.yml`):** runs `:app:testDebugUnitTest` (23 unit & integration tests), builds `:app:assembleDebug`, enforces 0-error `:app:lintDebug`, and automatically fails builds if intrusive permissions or weaker backup/cleartext settings are ever introduced.
+- **RAM-Only Screen Reader (`v0.13-alpha`):** on-demand `MediaProjection` captures respect `FLAG_SECURE` automatically, never write screenshots to disk, and wipe RAM immediately after offline OCR.
+- **Android CI, 28 Automated Tests & Privacy Guardrails (`.github/workflows/android-ci.yml`):** runs `:app:testDebugUnitTest` (28 unit & integration tests), builds `:app:assembleDebug`, enforces 0-error `:app:lintDebug`, and automatically fails builds if intrusive permissions or weaker backup/cleartext settings are ever introduced.
 - **Dependabot Alerts & Updates (`.github/dependabot.yml`):** continuous CVE monitoring for `gradle` and `github-actions`.
 - **Secret Scanning:** enabled to prevent accidental credential exposure.
 

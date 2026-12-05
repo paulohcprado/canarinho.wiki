@@ -21,14 +21,20 @@
    - **Exportação e Importação Criptografada (`.canarinhodb`):** **AES-256-GCM + PBKDF2-HMAC-SHA256 (100.000 iterações)** via SAF (**zero permissão de armazenamento**).
 6. **Corretor Contextual Offline (`TextRefinerEngine` + MediaPipe LiteRT):**
    - **Qwen 2.5 0.5B (~521 MB)** ou **1.5B (~1,5 GB)** em sessão determinística (`topK = 1`, `temperature = 0.05`) com prompts multilíngues (`pt`, `en`, `es`, `auto`) e **trava matemática de fidelidade** (similaridade Levenshtein + preservação de palavras).
+7. **🔊 Leitor de Tela 100% Offline (`v0.13-alpha` • `org.canarinho.voice.reader`) — Zero Acessibilidade:**
+   - **Captura em RAM (`MediaProjection` + `TransientFrameBuffer`):** segurar a pílula captura 1 único frame respeitando `FLAG_SECURE` de apps bancários, sem gravar print em disco.
+   - **Seleção de Área (`RegionSelectActivity` + `CropSelectionView`):** recorte retangular ou Tela Inteira; frame apagado da RAM imediatamente após o OCR.
+   - **OCR Embarcado + Fatiamento de Prints Longos (`ScreenOcrEngine`):** ML Kit Latin Text Recognition 100% offline, fatiando automaticamente *scrolling screenshots* compridos em faixas verticais com sobreposição.
+   - **Deduplicação de Rolagem & Fila TTS (`ScreenTextMerger` + `OfflineTtsReader`):** mini-player flutuante com Play/Pausar, velocidade (`1.0x–2.0x`), Copiar e **`+ Próx. tela`** removendo linhas repetidas, além de integração nativa via `PROCESS_TEXT` e `ACTION_SEND` (`text/plain` e `image/*`).
 
-### 2. Suíte de Testes Unitários e Integrados (23 testes no CI)
+### 2. Suíte de Testes Unitários e Integrados (28 testes no CI)
 | Suíte | Tipo | O que valida |
 |---|---|---|
 | `AdaptiveCryptoTest` | Unitário (7) | Round-trip AES-256-GCM/PBKDF2, salt/IV únicos, rejeição de senha errada, adulteração GCM e cabeçalho inválido |
 | `AdaptiveScoringTest` | Unitário (4) | Prioridade LFU + decaimento temporal, seleção de threads UCB1 Bandit, regras de fast-path e extração fonética |
 | `TextRefinerEngineTest` | Unitário (4) | Trava matemática de fidelidade, rejeição de alucinações, limpeza leve e prompts PT/EN/ES/AUTO |
 | `WhisperAudioPipelineTest` | Unitário (4) | Chunking > 26 s abaixo do teto de 30 s, compressão de pausas longas e deduplicação na junção |
+| `ScreenTextMergerTest` | Unitário (5) | Deduplicação exata e fuzzy após rolagem, cabeçalhos fixos, junção de prints longos e fatiamento TTS |
 | `AdaptiveLearningIntegrationTest` | Integrado (4) | SQLite real via Robolectric: aprendizado até fast-path, poda LFU sob limite de tamanho, toggle liga/desliga e backup/restore criptografado |
 
 ---
@@ -46,7 +52,8 @@
    - **Bounded Storage + LFU Time-Decay Pruning:** configurable cap (**2 MB – 50 MB**), ON/OFF toggle, automatic lowest-priority pruning + `VACUUM`.
    - **Password-Encrypted Backup (`.canarinhodb`):** **AES-256-GCM + PBKDF2-HMAC-SHA256 (100,000 iterations)** via SAF (zero storage permissions).
 6. **Optional On-Device Contextual Refiner (`TextRefinerEngine` + MediaPipe LiteRT):** deterministic Qwen 2.5 0.5B/1.5B (`topK = 1`, `temperature = 0.05`) with multilingual prompts (`pt`, `en`, `es`, `auto`) and a mathematical Levenshtein faithfulness guard.
+7. **🔊 100% Offline Screen Reader (`v0.13-alpha` • `org.canarinho.voice.reader`):** one-frame RAM-only `MediaProjection` capture (respects `FLAG_SECURE`), interactive crop or Full Screen, bundled offline ML Kit OCR with tall scrolling-screenshot slicing, overlap deduplication (`ScreenTextMerger`), native offline TTS mini-player with speed & `+ Next screen`, plus `PROCESS_TEXT` and `ACTION_SEND`.
 
-### 2. Automated Unit & Integration Test Suite (23 tests in CI)
-Executed automatically via `gradle :app:testDebugUnitTest` on every push and Pull Request:
-- `AdaptiveCryptoTest` (7 unit tests), `AdaptiveScoringTest` (4 unit tests), `TextRefinerEngineTest` (4 unit tests), `WhisperAudioPipelineTest` (4 unit tests), and `AdaptiveLearningIntegrationTest` (4 Robolectric + real SQLite integration tests).
+### 2. Automated Unit & Integration Test Suite (28 tests in CI)
+Executed automatically via `./gradlew :app:testDebugUnitTest` on every push and Pull Request:
+- `AdaptiveCryptoTest` (7), `AdaptiveScoringTest` (4), `TextRefinerEngineTest` (4), `WhisperAudioPipelineTest` (4), `ScreenTextMergerTest` (5), and `AdaptiveLearningIntegrationTest` (4 Robolectric + real SQLite integration tests).
